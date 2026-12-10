@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Price Comparator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">⚖️</span>
+        <div>
+          <h1 class="brand-title">Unit Price Comparator</h1>
+          <p class="brand-sub">Find the best value for your money</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btnHistory">📋 History</button>
+        <button class="btn btn-ghost" id="btnClearHistory">🗑️ Clear History</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- Info bar -->
+    <div class="info-bar">
+      <span class="info-chip">Enter 2–5 products</span>
+      <span class="info-chip">Prices in ₹ (Rupees)</span>
+      <span class="info-chip">Units: kg · g · litre · ml · piece</span>
+    </div>
+
+    <!-- Product cards container -->
+    <section class="cards-section" id="cardsSection">
+      <!-- cards injected by JS -->
+    </section>
+
+    <!-- Add product button -->
+    <div class="add-row">
+      <button class="btn btn-add" id="btnAdd">＋ Add Product</button>
+      <span class="add-hint" id="addHint"></span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-row">
+      <button class="btn btn-secondary" id="btnReset">↺ Reset</button>
+      <button class="btn btn-primary" id="btnCompare">Compare Prices →</button>
+    </div>
+
+    <!-- Validation message -->
+    <div class="validation-msg" id="validationMsg"></div>
+
+    <!-- ===== RESULTS ===== -->
+    <section class="results-section" id="resultsSection" hidden>
+
+      <!-- Summary banner -->
+      <div class="result-banner" id="resultBanner"></div>
+
+      <!-- Comparison table -->
+      <div class="table-wrap">
+        <table class="compare-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Price (₹)</th>
+              <th>Qty &amp; Unit</th>
+              <th>Normalized Unit</th>
+              <th>Price / Unit</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Savings callout -->
+      <div class="savings-callout" id="savingsCallout"></div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== HISTORY MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Comparison History</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- history entries injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
